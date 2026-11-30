@@ -69,7 +69,8 @@ try {
    assert.match(await page.locator('.site-header .version').innerText(),/^v\d+\.\d+\.\d+/,`${name}: header version`);
    assert.equal(await page.locator('.site-header .version').getAttribute('href'),'https://www.npmjs.com/package/@mfuon2/chrono-utilz');
    assert.match(await page.locator('.site-header .version').getAttribute('title'),new RegExp(`v${release.version.replaceAll('.','\\.')}`),`${name}: header names the documented version`);
-   assert.equal(await page.locator('.trust-badges img').count(),5,`${name}: package health badges`);
+   assert.equal(await page.locator('.trust-badges li').count(),5,`${name}: package health badges`);
+   assert.match(await page.locator('.size-badge').innerText(),/^(bundlephobia|bundle size)\s+\d+\.\d kB gzip$/,`${name}: bundle size badge`);
    for(const badge of await page.locator('.trust-badges a').all())assert.match(await badge.getAttribute('href'),/^https:\/\//);
    await page.setViewportSize({width:390,height:844});await page.goto(base+'/');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
