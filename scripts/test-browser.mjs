@@ -63,6 +63,15 @@ try {
     const response=await page.goto(base+route);assert([200,304].includes(response.status()),`${name}: direct ${route}`);await page.locator('main h1').waitFor();
     const refreshed=await page.reload();assert([200,304].includes(refreshed.status()),`${name}: refresh ${route}`);await page.locator('main h1').waitFor();
    }
+   // The header and install line show the live npm version (or the documented one offline), and the package health badges link out.
+   const release=JSON.parse(fs.readFileSync('src/generated/release.json'));
+   await page.goto(base+'/');await page.locator('.trust-badges img').first().waitFor({state:'attached'});
+   assert.match(await page.locator('.site-header .version').innerText(),/^v\d+\.\d+\.\d+/,`${name}: header version`);
+   assert.equal(await page.locator('.site-header .version').getAttribute('href'),'https://www.npmjs.com/package/@mfuon2/chrono-utilz');
+   assert.match(await page.locator('.site-header .version').getAttribute('title'),new RegExp(`v${release.version.replaceAll('.','\\.')}`),`${name}: header names the documented version`);
+   assert.equal(await page.locator('.trust-badges li').count(),5,`${name}: package health badges`);
+   assert.match(await page.locator('.size-badge').innerText(),/^(bundlephobia|bundle size)\s+\d+\.\d kB gzip$/,`${name}: bundle size badge`);
+   for(const badge of await page.locator('.trust-badges a').all())assert.match(await badge.getAttribute('href'),/^https:\/\//);
    await page.setViewportSize({width:390,height:844});await page.goto(base+'/');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    if(name==='chromium')await page.screenshot({path:'test-results/home-mobile.png',fullPage:true});

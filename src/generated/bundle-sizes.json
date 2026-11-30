@@ -1,35 +1,35 @@
 {
-  "version": "3.0.1",
-  "tool": "esbuild 0.25.9",
+  "version": "3.0.3",
+  "tool": "esbuild 0.28.2",
   "metrics": {
     "leapYear": {
-      "minified": 2796,
-      "gzip": 1235,
-      "brotli": 1084,
+      "minified": 2800,
+      "gzip": 1247,
+      "brotli": 1098,
       "budget": 1300
     },
     "arithmetic": {
-      "minified": 5875,
-      "gzip": 2372,
-      "brotli": 2102,
+      "minified": 5879,
+      "gzip": 2382,
+      "brotli": 2131,
       "budget": 2450
     },
     "timezone": {
-      "minified": 4147,
-      "gzip": 1799,
-      "brotli": 1606,
+      "minified": 4151,
+      "gzip": 1811,
+      "brotli": 1609,
       "budget": 1850
     },
     "business": {
-      "minified": 6682,
-      "gzip": 2706,
-      "brotli": 2401,
+      "minified": 6686,
+      "gzip": 2713,
+      "brotli": 2423,
       "budget": 2800
     },
     "complete": {
-      "minified": 61787,
-      "gzip": 20934,
-      "brotli": 17784,
+      "minified": 61791,
+      "gzip": 20964,
+      "brotli": 17855,
       "budget": 21000
     }
   }
